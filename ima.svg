@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+    <style>
+        text {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            dominant-baseline: middle;
+        }
+        .line {
+            stroke: #333;
+            stroke-width: 2;
+            fill: none;
+        }
+        .root-text {
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .l1-text {
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .italic-text {
+            font-style: italic;
+        }
+    </style>
+
+    <text x="20" y="425" class="root-text">Características de Diseño de RPC</text>
+
+    <path class="line" d="M 280 425 H 310"/>
+    <path class="line" d="M 310 50 V 800"/>
+
+    <g>
+        <path class="line" d="M 310 100 H 330"/>
+        <text x="335" y="100" class="l1-text">Definición de Interfaz (IDL)</text>
+        
+        <path class="line" d="M 550 100 H 570"/>
+        <path class="line" d="M 570 75 V 125"/>
+        
+        <path class="line" d="M 570 75 H 590"/>
+        <text x="595" y="75">Especifica procedimientos, parámetros y tipos de retorno.</text>
+        
+        <path class="line" d="M 570 100 H 590"/>
+        <text x="595" y="100">Genera "Stubs" (cliente) y "Skeletons" (servidor).</text>
+        
+        <path class="line" d="M 570 125 H 590"/>
+        <text x="595" y="125">Abstracción de la implementación subyacente.</text>
+    </g>
+
+    <g>
+        <path class="line" d="M 310 200 H 330"/>
+        <text x="335" y="200" class="l1-text">Representación de Datos</text>
+        
+        <path class="line" d="M 550 200 H 570"/>
+        <path class="line" d="M 570 175 V 225"/>
+        
+        <path class="line" d="M 570 175 H 590"/>
+        <text x="595" y="175">Marshalling (Serialización): Empaquetar parámetros para la red.</text>
+        
+        <path class="line" d="M 570 200 H 590"/>
+        <text x="595" y="200">Unmarshalling (Deserialización): Desempaquetar datos en el receptor.</text>
+        
+        <path class="line" d="M 570 225 H 590"/>
+        <text x="595" y="225">Necesidad de un formato estándar (Ej. XDR, JSON, Protocol Buffers).</text>
+    </g>
+
+    <g>
+        <path class="line" d="M 310 300 H 330"/>
+        <text x="335" y="300" class="l1-text">Protocolo de Comunicación</text>
+        
+        <path class="line" d="M 550 300 H 570"/>
+        <path class="line" d="M 570 275 V 325"/>
+        
+        <path class="line" d="M 570 275 H 590"/>
+        <text x="595" y="275">Define el formato de mensajes (solicitud/respuesta).</text>
+        
+        <path class="line" d="M 570 300 H 590"/>
+        <text x="595" y="300">Puede ser Síncrono (cliente bloqueado esperando) o Asíncrono (cliente continúa).</text>
+        
+        <path class="line" d="M 570 325 H 590"/>
+        <text x="595" y="325">Dependencia de protocolos de transporte (TCP para fiabilidad, UDP para velocidad).</text>
+    </g>
+
+    <g>
+        <path class="line" d="M 310 400 H 330"/>
+        <text x="335" y="400" class="l1-text">Vinculación (Binding)</text>
+        
+        <path class="line" d="M 550 400 H 570"/>
+        <path class="line" d="M 570 375 V 425"/>
+        
+        <path class="line" d="M 570 375 H 590"/>
+        <text x="595" y="375">Proceso del cliente para localizar el servidor.</text>
+        
+        <path class="line" d="M 570 400 H 590"/>
+        <text x="595" y="400">Estático: Dirección del servidor fija en el código.</text>
+        
+        <path class="line" d="M 570 425 H 590"/>
+        <text x="595" y="425">Dinámico: Uso de un servidor de nombres o "broker" para encontrar el servicio.</text>
+    </g>
+
+    <g>
+        <path class="line" d="M 310 500 H 330"/>
+        <text x="335" y="500" class="l1-text">Semánticas de Llamada</text>
+        
+        <path class="line" d="M 550 500 H 570"/>
+        <path class="line" d="M 570 462.5 V 537.5"/>
+        
+        <path class="line" d="M 570 462.5 H 590"/>
+        <text x="595" y="462.5">Define las garantías de ejecución ante fallos.</text>
+        
+        <path class="line" d="M 570 487.5 H 590"/>
+        <text x="595" y="487.5">"At-least-once" (Al menos una vez): Se reintenta hasta confirmar; riesgo de duplicados.</text>
+        
+        <path class="line" d="M 570 512.5 H 590"/>
+        <text x="595" y="512.5">"At-most-once" (Como máximo una vez): No se reintenta; riesgo de no ejecución.</text>
+        
+        <path class="line" d="M 570 537.5 H 590"/>
+        <text x="595" y="537.5">"Exactly-once" (Exactamente una vez): Ideal, pero complejo y costoso de implementar.</text>
+    </g>
+
+    <g>
+        <path class="line" d="M 310 600 H 330"/>
+        <text x="335" y="600" class="l1-text">Manejo de Errores</text>
+        
+        <path class="line" d="M 550 600 H 570"/>
+        <path class="line" d="M 570 575 V 625"/>
+        
+        <path class="line" d="M 570 575 H 590"/>
+        <text x="595" y="575">Distinción entre fallos locales y fallos remotos (red, servidor caído).</text>
+        
+        <path class="line" d="M 570 600 H 590"/>
+        <text x="595" y="600">Implementación de "Timeouts" (tiempos de espera).</text>
+        
+        <path class="line" d="M 570 625 H 590"/>
+        <text x="595" y="625">Reporte de errores remotos al cliente (Ej. códigos de error).</text>
+    </g>
+
+    <g>
+        <path class="line" d="M 310 700 H 330"/>
+        <text x="335" y="700" class="l1-text">Transparencia</text>
+        
+        <path class="line" d="M 550 700 H 570"/>
+        <path class="line" d="M 570 662.5 V 737.5"/>
+        
+        <path class="line" d="M 570 662.5 H 590"/>
+        <text x="595" y="662.5">Objetivo: Que la llamada remota parezca una llamada local.</text>
+        
+        <path class="line" d="M 570 687.5 H 590"/>
+        <text x="595" y="687.5">Transparencia de Acceso (sintaxis idéntica).</text>
+        
+        <path class="line" d="M 570 712.5 H 590"/>
+        <text x="595" y="712.5">Transparencia de Ubicación (no se sabe dónde está el servidor).</text>
+        
+        <path class="line" d="M 570 737.5 H 590"/>
+        <text x="595" y="737.5" class="italic-text">*Limitación:* La latencia y los fallos de red rompen la transparencia total.</text>
+    </g>
+
+    <g>
+        <path class="line" d="M 310 800 H 330"/>
+        <text x="335" y="800" class="l1-text">Seguridad</text>
+        
+        <path class="line" d="M 550 800 H 570"/>
+        <path class="line" d="M 570 775 V 825"/>
+        
+        <path class="line" d="M 570 775 H 590"/>
+        <text x="595" y="775">Autenticación: Verificar la identidad del cliente y/o servidor.</text>
+        
+        <path class="line" d="M 570 800 H 590"/>
+        <text x="595" y="800">Autorización: Determinar qué operaciones puede realizar el cliente.</text>
+        
+        <path class="line" d="M 570 825 H 590"/>
+        <text x="595" y="825">Cifrado: Proteger la confidencialidad e integridad de los datos en tránsito.</text>
+    </g>
+
+</svg>

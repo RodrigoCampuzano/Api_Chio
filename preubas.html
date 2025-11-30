@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Envío</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            background-color: #f4f7f6;
+            margin: 0;
+        }
+        .container {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-top: 0;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Importante para que el padding no afecte el ancho */
+        }
+        button {
+            width: 100%;
+            padding: 0.85rem;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #result {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .success {
+            color: #28a745;
+        }
+        .error {
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora de Envío</h1>
+        <form id="shipping-form">
+            <div class="form-group">
+                <label for="purchaseAmount">Monto de Compra ($):</label>
+                <input type="number" id="purchaseAmount" name="purchaseAmount" step="0.01" placeholder="Ej: 50.00">
+            </div>
+
+            <div class="form-group">
+                <label for="userType">Tipo de Usuario:</label>
+                <select id="userType" name="userType">
+                    <option value="standard">Standard</option>
+                    <option value="premium">Premium</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="shippingZone">Zona de Envío:</label>
+                <select id="shippingZone" name="shippingZone">
+                    <option value="local">Local</option>
+                    <option value="national">Nacional</option>
+                </select>
+            </div>
+
+            <button type="submit">Calcular Costo</button>
+        </form>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        document.getElementById('shipping-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // Evita que el formulario se envíe
+
+            const amount = parseFloat(document.getElementById('purchaseAmount').value);
+            const userType = document.getElementById('userType').value;
+            const zone = document.getElementById('shippingZone').value;
+            const resultDiv = document.getElementById('result');
+
+            let cost = 0;
+            let message = "";
+
+            // 1. Validación de Partición de Equivalencia y Límites
+            if (isNaN(amount) || document.getElementById('purchaseAmount').value.trim() === "") {
+                message = "Error: Por favor, ingrese un monto.";
+                resultDiv.className = 'error';
+            } else if (amount < 1.00) {
+                message = "Error: El monto debe ser al menos $1.00.";
+                resultDiv.className = 'error';
+            } else if (amount > 500.00) {
+                message = "Error: El monto no puede exceder $500.00.";
+                resultDiv.className = 'error';
+            } else {
+                // 2. Lógica de Tabla de Decisión
+                if (userType === 'standard' && zone === 'local') {
+                    cost = 5.00;
+                } else if (userType === 'standard' && zone === 'national') {
+                    cost = 10.00;
+                } else if (userType === 'premium' && zone === 'local') {
+                    cost = 0.00;
+                } else if (userType === 'premium' && zone === 'national') {
+                    cost = 5.00;
+                }
+                
+                message = `Costo de Envío: $${cost.toFixed(2)}`;
+                if(cost === 0) message = "Costo de Envío: ¡Gratis!";
+                resultDiv.className = 'success';
+            }
+            
+            resultDiv.textContent = message;
+        });
+    </script>
+</body>
+</html>
