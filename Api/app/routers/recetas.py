@@ -15,6 +15,7 @@ async def upload_prescription(
     paciente_id: int,
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
+    current_user: UsuarioRead = Depends(get_current_medico)
 ):
     """
     Cargar receta del día para un paciente (solo médicos)
